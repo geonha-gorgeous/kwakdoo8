@@ -206,6 +206,9 @@ enum SpriteLocator {
                 urls.append(base.appendingPathComponent(spritesheetName(in: base)))
             }
         }
+        if let bundled = Bundle.main.url(forResource: "spritesheet", withExtension: "webp") {
+            urls.append(bundled)
+        }
         urls += repositoryCandidates()
         return urls
     }

@@ -18,6 +18,8 @@ It is a tool, not part of the published package. Sources live in `tools/doopal-s
 
 The script builds `Doopal.app` and copies it to `~/Applications`. Start it from Spotlight or with `open -a ~/Applications/Doopal.app`. Stop it by right-clicking the Pet and choosing `Quit Doopal`. There is no Dock icon.
 
+When updating, the installer keeps the previous app at the path it prints. To roll back, quit Doopal and replace `~/Applications/Doopal.app` with that backup. The installer leaves unrelated apps and symbolic links untouched.
+
 To start it at login, add `Doopal.app` under System Settings → General → Login Items. To uninstall, delete `~/Applications/Doopal.app`.
 
 ## Sprite source
@@ -26,7 +28,8 @@ The app uses the first match:
 
 1. `${CODEX_HOME:-$HOME/.codex}/pets/doopal/`
 2. `${CODEX_HOME:-$HOME/.codex}/avatars/doopal/`
-3. `versions/<LATEST>/doopal/` in this repository
+3. The spritesheet copied from `versions/<LATEST>/doopal/` into the app at build time
+4. The repository copy when running the development binary from the checkout
 
 Installing another Pet version therefore also changes this app. Restart it to load the new spritesheet.
 
